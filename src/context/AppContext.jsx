@@ -362,7 +362,11 @@ export const AppProvider = ({ children }) => {
               if (newStatus) {
                 setUser(u => ({ ...u, points: u.points + 20 }));
               }
-              return { ...sub, completed: newStatus };
+              return { 
+                ...sub, 
+                completed: newStatus,
+                completedAt: newStatus ? new Date().toISOString() : null
+              };
             }
             return sub;
           });
@@ -400,7 +404,8 @@ export const AppProvider = ({ children }) => {
           const nextState = !mod.completed;
           const updatedSubtasks = mod.subtasks.map(sub => ({
             ...sub,
-            completed: nextState
+            completed: nextState,
+            completedAt: nextState ? (sub.completedAt || new Date().toISOString()) : null
           }));
           if (nextState) {
             setUser(u => ({ ...u, points: u.points + 100 }));
